@@ -19,9 +19,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\IOFactory;
-use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Style\Border;
-use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use Gibbon\Module\MeetTheTeacher\Domain\BookingGateway;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
@@ -81,11 +79,6 @@ if (isActionAccessible($guid, $connection2, '/modules/Meet The Teacher/export.ph
             'color' => ['rgb' => '0000ff'],
         ],
     ];
-
-    $currentStyle = ['fill' => [ 'type' => Fill::FILL_SOLID, 'color' => ['rgb' => 'B3EFC2'],]];
-    $errorStyle = ['fill' => [ 'type' => Fill::FILL_SOLID, 'color' => ['rgb' => 'F6CECB'],]];
-    $warningStyle = ['fill' => [ 'type' => Fill::FILL_SOLID, 'color' => ['rgb' => 'FFD2A9'],]];
-    $rowStripeStyle = ['fill' => [ 'type' => Fill::FILL_SOLID, 'color' => ['rgb' => 'FAFAFA'],]];
 
     // Set document properties
     $excel->getProperties()->setCreator('Gibbon')
@@ -236,7 +229,6 @@ if (isActionAccessible($guid, $connection2, '/modules/Meet The Teacher/export.ph
     }
 
     $filename = $bookingInfo['consultationName'] ?? 'MTT-Bookings-Export';
-    $exportFileType = 'Excel2007';
 
     $filename .= '.xlsx';
     $mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
